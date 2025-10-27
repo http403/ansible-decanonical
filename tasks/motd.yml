@@ -24,4 +24,12 @@
         name:
           - motd-news-config
         state: absent
+
+    - name: Remove obsolete dynamic MOTD scripts
+      ansible.builtin.file:
+        name: "{{ item }}"
+        state: absent
+      loop:
+        - /etc/update-motd.d/90-updates-available
+        - /etc/update-motd.d/91-contract-ua-esm-status
   become: true
